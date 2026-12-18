@@ -40,8 +40,7 @@ const CONFIG={
   // Số Zalo dự phòng, chỉ hiện khi gửi lên sheet bị lỗi (để trống nếu chưa có)
   rsvpPhone:'0387783800',
   gift:{
-    groom:{title:'Chú rể',qr:'img/qr-groom.png',bank:'VietinBank',number:'100880357858',holder:'PHUNG VAN TUAN'},
-    bride:{title:'Cô dâu',qr:'img/qr-bride.png',bank:'MB Bank',number:'5555688882003',holder:'LE DUONG MAI ANH'}
+    groom:{title:'Chú rể',qr:'img/qr-groom.png',bank:'VietinBank',number:'100880357858',holder:'PHUNG VAN TUAN'}
   }
 };
 </script>
@@ -279,6 +278,7 @@ body.pre #card{opacity:0}#card{transition:opacity 1s}
 .envs .env2.r{--d:.7s}.envs.in .env2{opacity:1;translate:none}
 .env2.l svg{transform:rotate(-4deg)}
 .env2.r{margin-top:12px}.env2.r svg{transform:rotate(3deg)}
+.envs .env2:only-child{margin-top:0}.envs .env2:only-child svg{transform:none}
 .env2:hover svg,.env2:focus-visible svg{transform:rotate(0)}
 .env2:active{transform:scale(.97)}
 .env2:focus-visible{outline:2px solid var(--ol);outline-offset:6px;border-radius:16px}
@@ -653,12 +653,12 @@ function copyText(t,btn,label){
   const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){if(btn)btn.textContent='Hãy giữ để chép'}a.remove()};
   try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
 }
-const GK=['groom','bride'],gmo=$('gmo');let gOpener=null;
+const GK=Object.keys(C.gift),gmo=$('gmo');let gOpener=null;
 $('envs').innerHTML=GK.map((k,i)=>`<button class="env2 ${i?'r':'l'}" data-k="${k}" aria-haspopup="dialog"><svg viewBox="0 0 300 440" role="img" aria-label="Phong bao mừng ${C.gift[k].title.toLowerCase()}"><use href="#envArt"/></svg><span>Mừng ${C.gift[k].title.toLowerCase()}</span></button>`).join('');
 const COPY_ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 gmo.innerHTML=`<div class="gp" role="dialog" aria-modal="true" aria-labelledby="gTitle">
   <div class="gh"><button class="gx" id="gx" aria-label="Đóng">&times;</button><h4 id="gTitle">Gửi quà mừng</h4><p>Cảm ơn tấm lòng của bạn dành cho chúng tôi</p></div>
-  <div class="gt" role="tablist">${GK.map(k=>`<button role="tab" id="gtab-${k}" data-k="${k}" aria-controls="gp-${k}" aria-selected="false" tabindex="-1">${C.gift[k].title}</button>`).join('')}</div>
+  <div class="gt" role="tablist"${GK.length<2?' style="display:none"':''}>${GK.map(k=>`<button role="tab" id="gtab-${k}" data-k="${k}" aria-controls="gp-${k}" aria-selected="false" tabindex="-1">${C.gift[k].title}</button>`).join('')}</div>
   ${GK.map(k=>{const g=C.gift[k];return `<div class="gpan" role="tabpanel" id="gp-${k}" aria-labelledby="gtab-${k}" hidden>
     <div class="qfr"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><img data-slot="qr-${k}" src="${g.qr}" alt="Mã QR ${g.title}"></div>
     <p class="qtip">Chạm vào mã QR để phóng to</p>
